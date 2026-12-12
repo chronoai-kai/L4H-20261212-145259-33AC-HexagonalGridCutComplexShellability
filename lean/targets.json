@@ -24,6 +24,30 @@
           "value": "本问探究同一族六边形网格图的割复形在增加割集大小后是否仍然可壳。肯定回答须覆盖由不连通诱导子图确定的全部极大面族，否定回答须给出一个网格和割集大小，使相应复形不存在壳序。"
         }
       },
+      "review": {
+        "boundary_cases": "The fourth edge family vanishes at second dimension one. A cut larger than the vertex count produces the void complex, which has an empty shelling order.",
+        "correspondence": {
+          "conclusion": "The cut complex is shellable for every admissible triple of grid dimensions and cut size, using the source convention for the void complex.",
+          "correspondence": "The finite vertex values shift by one to match the paper labels. Finite subsets, induced connectedness and finite facet orders express the remaining definitions.",
+          "definitions": "Definition Two dot One determines the one-based vertex labels and four undirected edge families. Definitions Two dot Five and Two dot Six supply the cut facets and shelling criterion.",
+          "hypotheses": "Both varying grid dimensions are positive integers. The first grid parameter is fixed to one, and the cut size begins at four.",
+          "reviewer": "site-review-d31KW2myU3jPppHvB8DEfdQPWc0QDZ4nb-KzI-dpGZc",
+          "scope": "The manuscript preserves the entire numbered question. The subsequent three-parameter question and Question Five dot Two have their own source passages.",
+          "source_statement": "Question Five dot One on page seventeen of the third arXiv version asks about all positive pairs of grid dimensions and all cut sizes starting at four."
+        },
+        "dependencies": "The frozen goal uses Mathlib finite simple graphs and locally defined grid, cut-face and shelling predicates. The three-cut and four-cut results are credited as background.",
+        "domains": "The three numerical variables are natural numbers with guards equivalent to the integer ranges in the paper. The graph has the full finite cardinality of the labelled grid.",
+        "evidence": {
+          "audit_sha256": "6d6abf9fa745085d457ef68142e802fc7ea7400cc027cf573a858a8c62dbb40b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "72791bdb02debe24167e2dc14218e024fef80aff38ba2c248493d388025508a7"
+        },
+        "nonvacuity": "With both dimensions two, the first five labels belong to one bipartition class. They induce a disconnected subgraph and their complement is a facet at cut size five.",
+        "preparer": "site-publication-c51d3ee01a656828e469b4cf4fe6af9a5de05189",
+        "reviewer": "site-review-d31KW2myU3jPppHvB8DEfdQPWc0QDZ4nb-KzI-dpGZc",
+        "source_sha256": "d90a745439679f9bd2545be6017c16cde7f20ab2d89686c495740173faceba16",
+        "target_digest": "9338f48859b26c89ccb833cd8d5606f5a02239d7d97b2822c0697788142b82b6"
+      },
       "source": {
         "authors": [
           "Himanshu Chandrakar"
@@ -34,7 +58,7 @@
         "revision": "c51d3ee01a656828e469b4cf4fe6af9a5de05189",
         "sha256": "d90a745439679f9bd2545be6017c16cde7f20ab2d89686c495740173faceba16"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9338f48859b26c89ccb833cd8d5606f5a02239d7d97b2822c0697788142b82b6"
     }
   }
