@@ -9,5 +9,33 @@
   "harness_revision": "cf9d775bf15aa5f62dc9b0f89fcf0de95401c122",
   "repository": "lean4human/L4H-20261212-145259-33AC-HexagonalGridCutComplexShellability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Is $\\Delta_k(H_{1\\times m\\times n})$ shellable for all integers $m,n\\ge 1$ and $k\\ge 4$?\n\nFor a finite simple graph $G$ with vertex set $V$, the facets of $\\Delta_k(G)$ are the complements $V\\setminus T$ of the sets $T\\subseteq V$ with $|T|=k$ whose induced subgraph $G[T]$ is disconnected. The faces are all subsets of these facets.\n\nA shelling is an ordering $F_1,\\ldots,F_s$ of all the facets such that for every $1\\le i<j\\le s$ there are an index $1\\le \\ell<j$ and a vertex $v\\in F_j\\setminus F_i$ with $F_\\ell\\cap F_j=F_j\\setminus\\{v\\}$. When there are no facets, the complex is void and the empty order is a shelling.",
+          "title": "Shellability of cut complexes of single-layer hexagonal grid graphs",
+          "value": "The question asks whether shellability persists for every larger cut size on the same family of hexagonal grid graphs. It asks for shellings of the facet families defined by disconnected induced vertex sets, or a grid and cut size for which no shelling exists."
+        },
+        "zh": {
+          "statement": "对所有满足 $m,n\\ge 1$、$k\\ge 4$ 的整数，$\\Delta_k(H_{1\\times m\\times n})$ 是否可壳？\n\n设有限简单图 $G$ 的顶点集为 $V$。$G$ 的 $k$ 割复形 $\\Delta_k(G)$ 的极大面是所有这样的补集 $V\\setminus T$，其中 $T\\subseteq V$、$|T|=k$，且诱导子图 $G[T]$ 不连通。该复形的面是这些极大面的所有子集。\n\n壳序是所有极大面的一个排序 $F_1,\\ldots,F_s$，使得对每个 $1\\le i<j\\le s$，都存在下标 $1\\le \\ell<j$ 和顶点 $v\\in F_j\\setminus F_i$，满足 $F_\\ell\\cap F_j=F_j\\setminus\\{v\\}$。若没有极大面，所得复形为虚复形，空排序是一个壳序。",
+          "title": "单层六边形网格图的割复形是否可壳",
+          "value": "本问探究同一族六边形网格图的割复形在增加割集大小后是否仍然可壳。肯定回答须覆盖由不连通诱导子图确定的全部极大面族，否定回答须给出一个网格和割集大小，使相应复形不存在壳序。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Himanshu Chandrakar"
+        ],
+        "locator": "Question Five dot One on page seventeen of the third arXiv version, for every cut size starting at four.",
+        "path": "README.md",
+        "prior_credit": "Himanshu Chandrakar posed the question and proved the case of cut size three for the same grid family in the preprint. Trureturing formalized shellability at cut size four for every pair of positive grid dimensions.",
+        "revision": "c51d3ee01a656828e469b4cf4fe6af9a5de05189",
+        "sha256": "d90a745439679f9bd2545be6017c16cde7f20ab2d89686c495740173faceba16"
+      },
+      "state": "preparing",
+      "target_digest": "9338f48859b26c89ccb833cd8d5606f5a02239d7d97b2822c0697788142b82b6"
+    }
+  }
 }
