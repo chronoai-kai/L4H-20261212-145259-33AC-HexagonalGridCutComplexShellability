@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A cut size above the vertex count gives the void complex, which the paper and target both treat as shellable.",
+      "clause": "universal-question",
+      "conclusion": "The target asserts universal shellability. A disproof must refute this assertion using an admissible grid and cut size.",
+      "definitions": "The graph is the single-layer labelled grid, and the predicate asks for shellability of its cut complex.",
+      "dependencies": "The target uses the local grid and cut shelling definitions and the Mathlib finite simple graph interface.",
+      "hypotheses": "Both grid dimensions are at least one and the cut size is at least four. The cut size has no upper cutoff.",
+      "nonvacuity": "For dimensions two and two, five labels from the first bipartition class yield a disconnected induced set and a proper facet.",
+      "quantifiers": "Lean quantifies over three natural numbers. The guards identify the same triples as the integer bounds in the paper.",
+      "scope_and_credit": "Himanshu Chandrakar posed Question Five dot One. The formal four-cut result covers one allowed cut size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least finite value becomes label one, and the greatest becomes the full vertex count.",
+      "clause": "labelled-vertices",
+      "conclusion": "The vertex count in Lean is twice the first dimension plus twice the second dimension plus twice their product.",
+      "definitions": "Adding one to a finite vertex value is a bijection onto the inclusive range of paper labels.",
+      "dependencies": "The vertex type and symmetric simple graph structure use natural numbers and the Mathlib finite type.",
+      "hypotheses": "The universal question supplies positive grid dimensions, corresponding to Definition Two dot One.",
+      "nonvacuity": "The least allowed pair of dimensions already has six distinct labelled vertices.",
+      "quantifiers": "The vertices of each positive pair of grid dimensions are the values of the corresponding finite type.",
+      "scope_and_credit": "These are the labels of Definition Two dot One with the first grid parameter fixed to one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the second dimension is one, its finite index type has only value zero and the positive lower index bound fails.",
+      "clause": "edge-families",
+      "conclusion": "The four disjuncts encode exactly the four families, and the opposite orientation supplies the same unordered edge.",
+      "definitions": "The first offset abbreviation adds the second dimension to the product. Adding the first dimension gives the half size used in three of the four families.",
+      "dependencies": "The construction uses arithmetic on finite labels and the symmetric adjacency relation of a simple graph.",
+      "hypotheses": "Inclusive lower-label ranges are applied on one-based labels. Positive dimensions give the same integer bounds as in the paper.",
+      "nonvacuity": "Even at dimensions one and one, the first family supplies an edge between labels one and four.",
+      "quantifiers": "Each forward disjunct uses any lower label in the prescribed range. The fourth additionally ranges over positive indices strictly below the second dimension.",
+      "scope_and_credit": "The four families and the empty fourth family convention are from Definition Two dot One in the paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If no qualifying deleted subset exists, the existential face predicate fails for every face, including the empty face.",
+      "clause": "cut-faces",
+      "conclusion": "All generating complements have the same cardinality. Their downward closure therefore has exactly those complements as maximal faces.",
+      "definitions": "Mathlib induced adjacency and the negation of connectedness express the connectivity test on the deleted vertex set.",
+      "dependencies": "The construction uses finite set complement, cardinality and induced subgraphs with their connectedness predicate.",
+      "hypotheses": "The vertex type is finite with decidable equality. The main question uses only cut sizes of at least four.",
+      "nonvacuity": "Any qualifying disconnected set supplies a facet by complementing it, and all of its subsets are faces.",
+      "quantifiers": "The face predicate uses some vertex subset of exactly the fixed cut size. The chosen face lies inside its complement.",
+      "scope_and_credit": "Chandrakar uses the cut complex of Bayer and collaborators in Definition Two dot Five and cites their Definition Two dot Seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-based finite indices preserve strict inequalities under the shift to one-based positions. Zero or one facet creates no index pairs.",
+      "clause": "shelling-order",
+      "conclusion": "An ordering meets the stated criterion precisely when the specified intersection deletes just that witness vertex.",
+      "definitions": "The facet size is the vertex count minus the cut size. The intersection equality is the ridge criterion for this pure complex.",
+      "dependencies": "This condition uses finite equivalences, maximal faces, and finite set intersection, difference and singleton.",
+      "hypotheses": "The witness index is strictly smaller than the later index, and its witness vertex lies in the later facet outside the earlier facet.",
+      "nonvacuity": "A proposed ordering on several facets must meet the intersection criterion for each pair, whichever enumeration it uses.",
+      "quantifiers": "The equivalence orders every maximal face exactly once, and every pair of increasing facet indices has a prior index witness.",
+      "scope_and_credit": "The predicate follows the characterization stated after Definition Two dot Six, attributed there to Kozlov.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At exactly the vertex count there is a single candidate cut set. The complex is void if that set induces a connected graph.",
+      "clause": "void-complex",
+      "conclusion": "The empty bijection supplies a shelling for the void complex under the convention of the paper.",
+      "definitions": "The void complex here has no faces. A complex whose sole face is the empty face instead has one maximal face.",
+      "dependencies": "The convention is expressed by the ordinary zero-length finite enumeration, with no additional shellability axiom.",
+      "hypotheses": "The void case occurs when there is no disconnected induced set of the prescribed size, including sizes above the vertex count.",
+      "nonvacuity": "A disconnected induced set makes the maximal-face type nonempty, preventing an empty enumeration for that instance.",
+      "quantifiers": "With no maximal faces the enumeration length is zero, so the cardinality and pair conditions are universal over empty index types.",
+      "scope_and_credit": "Chandrakar explicitly adopts the void shellability convention of Bayer and collaborators immediately after Definition Two dot Six.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "72791bdb02debe24167e2dc14218e024fef80aff38ba2c248493d388025508a7",
+  "repository": "lean4human/L4H-20261212-145259-33AC-HexagonalGridCutComplexShellability",
+  "reviewer_operation": "site-review-d31KW2myU3jPppHvB8DEfdQPWc0QDZ4nb-KzI-dpGZc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Chandrakar’s named Question Five dot One on page seventeen contains three universal numerical bounds and asks for shellability of the single-layer cut complex. The frozen statement and Lean proposition retain all these quantifiers. The clauses account for the one-based labelled graph, all four edge families, the complete facet definition, the equivalent shelling criterion and the source convention for the void complex. The nearby three-parameter and bipartite sufficient-condition questions pose distinct obligations. The proved cases at cut sizes three and four are credited to their respective sources.",
+  "source_digest": "d90a745439679f9bd2545be6017c16cde7f20ab2d89686c495740173faceba16",
+  "target_id": "proposition"
+}
